@@ -14,9 +14,9 @@ select
     ,cast(fill_num as int) as REFILLS
     ,{{ try_to_cast_date('pd_dt', 'DD-MON-YYYY') }} as PAID_DATE
     ,cast(null as numeric) as CHARGE_AMOUNT
-    ,cast(cvrd_d_plan_pd_amt as numeric) as PAID_AMOUNT
-    ,cast(tot_rx_cst_amt as numeric) as ALLOWED_AMOUNT
-    ,cast(plro_amt as numeric) as COPAYMENT_AMOUNT
+    ,{{ cast_numeric('cvrd_d_plan_pd_amt') }} as PAID_AMOUNT
+    ,{{ cast_numeric('tot_rx_cst_amt') }} as ALLOWED_AMOUNT
+    ,{{ cast_numeric('plro_amt') }} as COPAYMENT_AMOUNT
     ,cast(null as numeric) as COINSURANCE_AMOUNT
     ,cast(null as numeric) as DEDUCTIBLE_AMOUNT
     ,cast('cms_synthetic' as {{ dbt.type_string() }}) as DATA_SOURCE
